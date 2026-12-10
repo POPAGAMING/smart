@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartLink | Smart Home & Smart Garden Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #ff6b00;
+      --primary-light: #ff8c33;
+      --primary-glow: rgba(255, 107, 0, 0.35);
+      --bg-dark: #0a0d14;
+      --bg-alt: #101520;
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(255, 255, 255, 0.09);
+      --text-main: #f3f6fc;
+      --text-muted: #9aa4b8;
+      --radius: 16px;
+      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Sinhala', 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      box-shadow: 0 8px 24px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 107, 0, 0.5);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-light);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Smart Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: var(--transition);
+      background: rgba(10, 13, 20, 0.65);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .header.scrolled {
+      background: rgba(10, 13, 20, 0.94);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Top Hotline Bar */
+    .top-bar {
+      background: rgba(255, 107, 0, 0.12);
+      border-bottom: 1px solid rgba(255, 107, 0, 0.2);
+      padding: 6px 0;
+      font-size: 0.84rem;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-tagline {
+      color: #dce3f0;
+      font-weight: 500;
+    }
+
+    .top-phones {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .top-phones a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .top-phones a:hover {
+      color: var(--primary-light);
+    }
+
+    .top-phones svg {
+      color: var(--primary);
+    }
+
+    /* Main Nav */
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    /* Logo Image Container */
+    .logo-img {
+      height: 44px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .logo-text span {
+      color: var(--primary);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #fff;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 9px 20px;
+      font-size: 0.88rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 26px;
+      height: 2.5px;
+      background: #fff;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Hero Slider */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 650px;
+      overflow: hidden;
+    }
+
+    .slider {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 0.9s ease, transform 1.2s ease;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(10, 13, 20, 0.93) 25%, rgba(10, 13, 20, 0.65) 65%, rgba(255, 107, 0, 0.2) 100%);
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      max-width: 740px;
+      padding-top: 90px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 50px;
+      background: rgba(255, 107, 0, 0.16);
+      border: 1px solid rgba(255, 107, 0, 0.45);
+      color: var(--primary-light);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      margin-bottom: 18px;
+    }
+
+    .slide-content h1 {
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      line-height: 1.28;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .slide-content h1 span {
+      color: var(--primary);
+    }
+
+    .slide-content p {
+      font-size: 1.05rem;
+      color: #d5dce9;
+      margin-bottom: 30px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 52%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 13, 20, 0.55);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+
+    .slider-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .slider-btn.prev { left: 24px; }
+    .slider-btn.next { right: 24px; }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .dot.active {
+      width: 34px;
+      background: var(--primary);
+    }
+
+    /* Sections */
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      letter-spacing: 0.6px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .section-header h2 span {
+      color: var(--primary);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Services Detailed Cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 40px 34px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 107, 0, 0.45);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(255, 107, 0, 0.14);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .service-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.65rem;
+      margin-bottom: 4px;
+    }
+
+    .service-subtitle {
+      font-size: 0.88rem;
+      color: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .service-desc {
+      color: #d5dce9;
+      margin-bottom: 22px;
+      font-size: 0.96rem;
+    }
+
+    .benefits-box {
+      background: rgba(255, 107, 0, 0.06);
+      border: 1px solid rgba(255, 107, 0, 0.18);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: auto;
+    }
+
+    .benefits-box h4 {
+      font-size: 1rem;
+      color: var(--primary-light);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-features {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .service-features li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 0.92rem;
+      color: #dce3f0;
+    }
+
+    .service-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .service-features li strong {
+      color: #fff;
+    }
+
+    /* Gallery */
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 9px 22px;
+      border-radius: 50px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      border: 1px solid var(--card-border);
+    }
+
+    .gallery-item.hide {
+      display: none;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 13, 20, 0.92), transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      transition: var(--transition);
+    }
+
+    .gallery-overlay span {
+      color: var(--primary-light);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .gallery-overlay h4 {
+      font-size: 1.05rem;
+    }
+
+    /* Creative Process Timeline */
+    .process-timeline {
+      position: relative;
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .process-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, var(--primary), rgba(255, 107, 0, 0.15));
+    }
+
+    .process-step {
+      position: relative;
+      width: 50%;
+      padding: 0 42px;
+    }
+
+    .process-step:nth-child(even) {
+      align-self: flex-start;
+      text-align: right;
+    }
+
+    .process-step:nth-child(odd) {
+      align-self: flex-end;
+      text-align: left;
+    }
+
+    .step-node {
+      position: absolute;
+      top: 22px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      border: 3px solid var(--primary);
+      color: var(--primary-light);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px var(--primary-glow);
+      z-index: 2;
+    }
+
+    .process-step:nth-child(even) .step-node { right: -24px; }
+    .process-step:nth-child(odd) .step-node { left: -24px; }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: var(--transition);
+    }
+
+    .step-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      background: rgba(255, 107, 0, 0.14);
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Software Partner Section (Evozi.net) */
+    .evozi-box {
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.14), rgba(16, 21, 32, 0.95) 55%, rgba(255, 107, 0, 0.08));
+      border: 1px solid rgba(255, 107, 0, 0.35);
+      border-radius: 24px;
+      padding: 48px 42px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .evozi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      background: rgba(255, 107, 0, 0.18);
+      color: var(--primary-light);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .evozi-content h2 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .evozi-content h2 span {
+      color: var(--primary);
+    }
+
+    .evozi-content p {
+      color: #d5dce9;
+      margin-bottom: 24px;
+      font-size: 0.97rem;
+    }
+
+    .evozi-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .evozi-tags span {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: #e4eaf5;
+    }
+
+    .evozi-card {
+      background: rgba(10, 13, 20, 0.78);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      border-radius: 18px;
+      padding: 32px 26px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .evozi-domain {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .evozi-domain span {
+      color: var(--primary);
+    }
+
+    .evozi-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 18px;
+    }
+
+    .info-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 22px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .info-card:hover {
+      border-color: var(--primary);
+      transform: translateX(4px);
+    }
+
+    .info-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 107, 0, 0.14);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .info-icon.wa-icon {
+      background: rgba(37, 211, 102, 0.15);
+      color: #25d366;
+    }
+
+    .info-card h4 {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .info-card p,
+    .info-card a {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      font-family: 'Outfit', 'Noto Sans Sinhala', sans-serif;
+    }
+
+    .info-card a:hover {
+      color: var(--primary-light);
+    }
+
+    .contact-form {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 34px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: #dce3f0;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(10, 13, 20, 0.75);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.2);
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: #4ade80;
+      text-align: center;
+    }
+
+    /* Footer (No Office Address) */
+    .footer {
+      background: #06080d;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 64px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 48px;
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      margin-top: 14px;
+      max-width: 320px;
+      font-size: 0.93rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links h4 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-light);
+      padding-left: 4px;
+    }
+
+    .footer-phone {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      color: #e4eaf5 !important;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 20px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-bottom a {
+      color: var(--primary-light);
+      font-weight: 600;
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #25d366;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
+      transition: var(--transition);
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-4px) scale(1.03);
+      background: #20bd5a;
+      box-shadow: 0 14px 34px rgba(37, 211, 102, 0.6);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 78vh;
+      border-radius: 14px;
+      border: 2px solid var(--primary);
+    }
+
+    .lightbox p {
+      margin-top: 14px;
+      font-size: 1.05rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2.4rem;
+      cursor: pointer;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .services-grid,
+      .contact-grid,
+      .evozi-box,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-line {
+        left: 24px;
+      }
+
+      .process-step,
+      .process-step:nth-child(even),
+      .process-step:nth-child(odd) {
+        width: 100%;
+        align-self: flex-start;
+        text-align: left;
+        padding: 0 0 0 68px;
+      }
+
+      .process-step:nth-child(even) .step-node,
+      .process-step:nth-child(odd) .step-node {
+        left: 0;
+        right: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-tagline {
+        display: none;
+      }
+
+      .top-bar-inner {
+        justify-content: center;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 104px;
+        right: -100%;
+        width: 78%;
+        max-width: 300px;
+        height: calc(100vh - 104px);
+        background: rgba(10, 13, 20, 0.97);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 36px 24px;
+        align-items: flex-start;
+        transition: right 0.35s ease;
+        border-left: 1px solid var(--card-border);
+      }
+
+      .nav-menu.open {
+        right: 0;
+      }
+
+      .slider-btn {
+        display: none;
+      }
+
+      .gallery-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .evozi-box {
+        padding: 32px 22px;
+      }
+
+      .whatsapp-float span {
+        display: none;
+      }
+
+      .whatsapp-float {
+        padding: 14px;
+        border-radius: 50%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Smart Header -->
+  <header class="header" id="header">
+    <!-- Top Hotline Bar with Both Numbers -->
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <span class="top-tagline">Smart Home & Smart Garden Automation Solutions</span>
+        <div class="top-phones">
+          <a href="tel:+94718774025">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            071 877 4025
+          </a>
+          <a href="tel:+94753977421">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            075 397 7421
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container nav-container">
+      <!-- LOGO SECTION: ඔබේ logo එකේ නම logo.png ලෙස මෙහි ලබා දෙන්න -->
+      <a href="#home" class="logo">
+        <img src="logo.png" alt="SmartLink Logo" class="logo-img" onerror="this.style.display='none'" />
+        <span class="logo-text">Smart<span>Link</span></span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">මුල් පිටුව</a>
+        <a href="#services" class="nav-link">සේවාවන්</a>
+        <a href="#gallery" class="nav-link">ගැලරිය</a>
+        <a href="#process" class="nav-link">අපේ ක්‍රියාවලිය</a>
+        <a href="#software-partner" class="nav-link">Evozi</a>
+        <a href="#contact" class="nav-link">සම්බන්ධ වන්න</a>
+        <a href="https://wa.me/94718774025" target="_blank" rel="noopener" class="btn btn-primary nav-cta">WhatsApp</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Slider -->
+  <section class="hero" id="home">
+    <div class="slider">
+      <!-- Slide 1 -->
+      <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1600&q=80');">
+        <div class="slide-overlay"></div>
+        <div class="container slide-content">
+          <span class="badge">SMARTLINK AUTOMATION</span>
+          <h1>ඔබේ නිවස සහ උද්‍යානය <br /><span>ස්මාර්ට් ලෝකයට</span> ගෙන යන්න</h1>
+          <p>නවීන IoT තාක්ෂණයෙන් ඔබේ එදිනෙදා ජීවිතය වඩාත් පහසු, ආරක්ෂිත සහ කාර්යක්ෂම කරන SmartLink ස්වයංක්‍රීයකරණ විසඳුම්.</p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">සේවාවන් බලන්න</a>
+            <a href="#process" class="btn btn-outline">අපේ වැඩ පිළිවෙල</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1585128792020-803d29415281?auto=format&fit=crop&w=1600&q=80');">
+        <div class="slide-overlay"></div>
+        <div class="container slide-content">
+          <span class="badge">SMART HOME SYSTEMS</span>
+          <h1>එකම ටච් එකකින් <br /><span>මුළු නිවසම</span> පාලනය කරන්න</h1>
+          <p>විදුලි පහන්, ආරක්ෂක පද්ධති, දොරවල් සහ විදුලි උපකරණ ඔබේ ජංගම දුරකථනයෙන් ඕනෑම තැනක සිට පාලනය කරන්න.</p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">Smart Home විස්තර</a>
+            <a href="#contact" class="btn btn-outline">නොමිලේ උපදෙස්</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1600&q=80');">
+        <div class="slide-overlay"></div>
+        <div class="container slide-content">
+          <span class="badge">SMART GARDEN TECH</span>
+          <h1>ස්වයංක්‍රීයව රැකබලා ගන්නා <br /><span>ස්මාර්ට් උද්‍යානයක්</span></h1>
+          <p>පසේ තෙතමනය සහ කාලගුණය හඳුනාගෙන ස්වයංක්‍රීයව ජලය සපයන සහ උද්‍යාන ආලෝකකරණය පාලනය කරන නවීන පද්ධති.</p>
+          <div class="hero-actions">
+            <a href="#gallery" class="btn btn-primary">ව්‍යාපෘති බලන්න</a>
+            <a href="#contact" class="btn btn-outline">සම්බන්ධ වන්න</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Controls -->
+    <button class="slider-btn prev" id="prevSlide" aria-label="Previous Slide">❮</button>
+    <button class="slider-btn next" id="nextSlide" aria-label="Next Slide">❯</button>
+    <div class="slider-dots" id="sliderDots"></div>
+  </section>
+
+  <!-- Detailed Services Section (Smart Home & Smart Garden with Benefits) -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">අපේ සේවාවන්</span>
+        <h2>Smart Home & Smart Garden <span>විස්තර සහ වාසි</span></h2>
+        <p>ඔබේ නිවසේ සහ උද්‍යානයේ කටයුතු නවීන තාක්ෂණයෙන් ස්වයංක්‍රීය කරගැනීමෙන් ඔබට ලැබෙන පහසුකම් සහ ප්‍රතිලාභ හඳුනාගන්න.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1: Smart Home -->
+        <div class="service-card reveal">
+          <div class="service-top">
+            <div class="service-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <path d="M9 22V12h6v10"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Smart Home</h3>
+              <span class="service-subtitle">ස්මාර්ට් නිවාස ස්වයංක්‍රීයකරණය</span>
+            </div>
+          </div>
+
+          <p class="service-desc">
+            Smart Home පද්ධතියක් යනු ඔබේ නිවසේ ඇති විදුලි පහන්, විදුලි පංකා, වායු සමීකරණ (AC), ගේට්ටු, දොර අගුළු සහ ආරක්ෂක පද්ධති සියල්ල එකම ජාලයකට සම්බන්ධ කර, ඔබේ ජංගම දුරකථනයෙන් හෝ හඬ පාලනය (Voice Control) මගින් ලෝකයේ ඕනෑම තැනක සිට පාලනය කළ හැකි නවීන විසඳුමකි.
+          </p>
+
+          <div class="benefits-box">
+            <h4>Smart Home එකකින් ඔබට ලැබෙන වාසි:</h4>
+            <ul class="service-features">
+              <li><strong>විදුලි බිල අඩු වීම:</strong> කාමරවල කිසිවෙකු නොමැති විට විදුලි පහන් හා උපකරණ ස්වයංක්‍රීයව නිවී යාමෙන් විශාල බලශක්ති ඉතිරියක් ලැබේ.</li>
+              <li><strong>ඉහළ ආරක්ෂාව:</strong> ඔබ නිවසේ නොමැති අවස්ථාවලදී පවා ආරක්ෂක සෙන්සර්, කැමරා සහ ස්මාර්ට් ලොක් හරහා ක්ෂණික දැනුම්දීම් දුරකථනයට ලැබේ.</li>
+              <li><strong>උපරිම පහසුව:</strong> නිවසට පැමිණීමට පෙරම AC එක හෝ ලයිට් දැල්වීමටත්, නියමිත වේලාවට ක්‍රියාත්මක වන ලෙස Schedule කිරීමටත් හැකියාව ඇත.</li>
+              <li><strong>නිවසේ වටිනාකම ඉහළ යාම:</strong> නවීන තාක්ෂණයෙන් සමන්විත නිවසකට සෑම විටම ඉහළ වෙළඳපොළ වටිනාකමක් හිමිවේ.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Service 2: Smart Garden -->
+        <div class="service-card reveal">
+          <div class="service-top">
+            <div class="service-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22v-9"/>
+                <path d="M12 13C12 8 7 4 3 4c0 5 3 9 9 9z"/>
+                <path d="M12 13c0-5 5-9 9-9 0 5-3 9-9 9z"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Smart Garden</h3>
+              <span class="service-subtitle">ස්මාර්ට් උද්‍යාන හා වගා පාලනය</span>
+            </div>
+          </div>
+
+          <p class="service-desc">
+            Smart Garden පද්ධතියක් මගින් පසේ තෙතමනය, උෂ්ණත්වය සහ කාලගුණික වෙනස්කම් සෙන්සර් මගින් නිවැරදිව හඳුනාගෙන, ශාකවලට අවශ්‍ය ප්‍රමාණයට පමණක් ස්වයංක්‍රීයව ජලය සැපයීම සහ රාත්‍රී කාලයේදී උද්‍යාන ආලෝකකරණය ස්වයංක්‍රීයව ක්‍රියාත්මක කිරීම සිදුකරයි.
+          </p>
+
+          <div class="benefits-box">
+            <h4>Smart Garden එකකින් ඔබට ලැබෙන වාසි:</h4>
+            <ul class="service-features">
+              <li><strong>ජලය හා කාලය ඉතිරි වීම:</strong> පස වියළී ඇති විට පමණක් නිවැරදි ප්‍රමාණයට ජලය සැපයෙන බැවින් අනවශ්‍ය ජල නාස්තිය සම්පූර්ණයෙන්ම නතර වේ.</li>
+              <li><strong>නිවසේ නොමැති විටත් ආරක්ෂිත වගාව:</strong> ඔබ රැකියාවේ හෝ ගමනක් ගොස් සිටියත්, ඔබේ ගස්වැල් නියමිත වෙලාවට ජලය ලබාගෙන සරුවට වැඩේ.</li>
+              <li><strong>කාලගුණයට අනුව ස්වයංක්‍රීය පාලනය:</strong> වර්ෂාව පවතින විට ජල සැපයුම ස්වයංක්‍රීයව නවතින ලෙස Rain Sensors මගින් පාලනය වේ.</li>
+              <li><strong>දුරකථනයෙන් නිරීක්ෂණය:</strong> උද්‍යානයේ තත්ත්වය ඕනෑම වේලාවක Mobile App එක හරහා බලාගැනීමට හා පාලනය කිරීමට හැකියාව ලැබේ.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Gallery Section -->
+  <section class="section section-alt" id="gallery">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">ඉමේජ් ගැලරිය</span>
+        <h2>අපේ <span>නිර්මාණ සහ ව්‍යාපෘති</span></h2>
+        <p>SmartLink මගින් සිදුකරන ස්මාර්ට් හෝම් සහ ස්මාර්ට් ගාඩ්න් විසඳුම්වල දසුන් කිහිපයක්.</p>
+      </div>
+
+      <div class="gallery-filters reveal">
+        <button class="filter-btn active" data-filter="all">සියල්ල</button>
+        <button class="filter-btn" data-filter="home">Smart Home</button>
+        <button class="filter-btn" data-filter="garden">Smart Garden</button>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal" data-category="home">
+          <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=80" alt="Smart Home Control Panel" />
+          <div class="gallery-overlay">
+            <span>Smart Home</span>
+            <h4>ස්මාර්ට් පාලන පැනලය</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="garden">
+          <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=800&q=80" alt="Smart Garden Irrigation" />
+          <div class="gallery-overlay">
+            <span>Smart Garden</span>
+            <h4>ස්වයංක්‍රීය ජල සම්පාදනය</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="home">
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Smart Lighting Living Room" />
+          <div class="gallery-overlay">
+            <span>Smart Home</span>
+            <h4>ස්මාර්ට් ආලෝකකරණය</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="garden">
+          <img src="https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&w=800&q=80" alt="Greenhouse Automation" />
+          <div class="gallery-overlay">
+            <span>Smart Garden</span>
+            <h4>සෙන්සර් පාදක වගා පාලනය</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="home">
+          <img src="https://images.unsplash.com/photo-1557324232-b8917d3c3dcb?auto=format&fit=crop&w=800&q=80" alt="Smart Security System" />
+          <div class="gallery-overlay">
+            <span>Smart Home</span>
+            <h4>ස්මාර්ට් ආරක්ෂක පද්ධති</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="garden">
+          <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=80" alt="Smart Garden Lighting" />
+          <div class="gallery-overlay">
+            <span>Smart Garden</span>
+            <h4>උද්‍යාන ස්වයංක්‍රීය ආලෝකකරණය</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Creative Process Section -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">අපේ ක්‍රියාවලිය</span>
+        <h2>අපේ වැඩ සිදුවන <span>පියවර 05</span></h2>
+        <p>ආරම්භයේ සිට අවසානය දක්වා ක්‍රමවත් සහ විශ්වාසදායක තාක්ෂණික ක්‍රියාවලියක් ඔස්සේ ඔබේ පද්ධතිය නිර්මාණය කරයි.</p>
+      </div>
+
+      <div class="process-timeline">
+        <div class="process-line"></div>
+
+        <!-- Step 1 -->
+        <div class="process-step reveal">
+          <div class="step-node">01</div>
+          <div class="step-card">
+            <div class="step-badge">පියවර 01</div>
+            <h3>වටපිටාව අධ්‍යයනය</h3>
+            <p>ඔබේ නිවසේ හෝ උද්‍යානයේ පිහිටීම, විදුලි පද්ධතිය, ජාල සබඳතා සහ පාරිසරික සාධක පූර්ණ ලෙස පරීක්ෂා කර හඳුනා ගැනීම.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="process-step reveal">
+          <div class="step-node">02</div>
+          <div class="step-card">
+            <div class="step-badge">පියවර 02</div>
+            <h3>වටපිටාවට අනුව සැලසුම් කිරීම</h3>
+            <p>අධ්‍යයනය කළ දත්ත සහ ඔබේ අවශ්‍යතාවයන්ට ගැළපෙන පරිදි වඩාත් කාර්යක්ෂම හා ආරක්ෂිත ස්මාර්ට් සැලැස්මක් සකස් කිරීම.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="process-step reveal">
+          <div class="step-node">03</div>
+          <div class="step-card">
+            <div class="step-badge">පියවර 03</div>
+            <h3>සැලසුම් අනුව සොෆ්ට්වෙයා හාඩ්වෙයා නිර්මාණය</h3>
+            <p>සැලැස්මට අනුකූලව අවශ්‍ය සෙන්සර්, කන්ට්‍රෝලර් (Hardware) සහ ජංගම යෙදුම් / පාලන මෘදුකාංග (Software) විශේෂයෙන් නිර්මාණය කිරීම.</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="process-step reveal">
+          <div class="step-node">04</div>
+          <div class="step-card">
+            <div class="step-badge">පියවර 04</div>
+            <h3>පද්ධතිය සැලසුම් කිරීම</h3>
+            <p>නිර්මාණය කළ සොෆ්ට්වෙයා සහ හාඩ්වෙයා කොටස් එකට සම්බන්ධ කර, නිවසේ හෝ උද්‍යානයේ සම්පූර්ණ පද්ධතිය පිහිටුවා පරීක්ෂා කිරීම.</p>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="process-step reveal">
+          <div class="step-node">05</div>
+          <div class="step-card">
+            <div class="step-badge">පියවර 05</div>
+            <h3>පද්ධතිය නඩත්තු කිරීම</h3>
+            <p>පද්ධතිය දිගුකාලීනව දෝෂ රහිතව ක්‍රියාත්මක වන බව තහවුරු කිරීම සඳහා අඛණ්ඩ තාක්ෂණික සහාය, යාවත්කාලීන කිරීම් සහ නඩත්තු සේවා ලබාදීම.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Software Company Section (Evozi.net) -->
+  <section class="section section-alt" id="software-partner">
+    <div class="container">
+      <div class="evozi-box reveal">
+        <div class="evozi-content">
+          <span class="evozi-badge">OUR SOFTWARE COMPANY</span>
+          <h2>අපේ සොෆ්ට්වෙයා තාක්ෂණික බලවේගය — <span>Evozi Solutions</span></h2>
+          <p>
+            SmartLink පද්ධති සඳහා අවශ්‍ය වන සියලුම නවීන මෘදුකාංග, පාලන පැනල (Dashboards), වෙබ් අඩවි සහ ඩිජිටල් විසඳුම් බලගන්වන්නේ අපේම මෘදුකාංග ආයතනය වන <strong>Evozi Solutions</strong> මගිනි. ඔබේ ව්‍යාපාරයට අවශ්‍ය Web Development, Software Systems, UI/UX සහ ඩිජිටල් සේවාවන් සඳහා අපේ නිල වෙබ් අඩවියට පිවිසෙන්න.
+          </p>
+          <div class="evozi-tags">
+            <span>Custom Software</span>
+            <span>Web Development</span>
+            <span>UI/UX Design</span>
+            <span>IoT Dashboards</span>
+          </div>
+          <a href="https://evozi.net" target="_blank" rel="noopener" class="btn btn-primary">
+            evozi.net වෙත පිවිසෙන්න
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+
+        <div class="evozi-card">
+          <div class="evozi-domain">evozi<span>.net</span></div>
+          <p>The Heart Reading Brand — ඔබේ සිහින ඩිජිටල් යථාර්ථයක් කරන අපේ Software & Digital Agency එක.</p>
+          <a href="https://evozi.net" target="_blank" rel="noopener" class="btn btn-outline btn-full">වෙබ් අඩවිය බලන්න →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section (No Physical Address) -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">සම්බන්ධ වන්න</span>
+        <h2>ඔබේ ස්මාර්ට් ව්‍යාපෘතිය <span>අදම අරඹන්න</span></h2>
+        <p>වැඩි විස්තර දැනගැනීමට හෝ නොමිලේ උපදෙස් ලබාගැනීමට පහත දුරකථන අංක හෝ WhatsApp හරහා අප හා සම්බන්ධ වන්න.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <h4>දුරකථන අංකය 01</h4>
+              <a href="tel:+94718774025">071 877 4025</a>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <h4>දුරකථන අංකය 02</h4>
+              <a href="tel:+94753977421">075 397 7421</a>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon wa-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2C6.51 2 2.02 6.489 2.02 12.011c0 1.766.462 3.49 1.34 5.008L2 22l5.125-1.344a9.97 9.97 0 0 0 4.906 1.287h.004c5.52 0 10.01-4.489 10.01-10.011C22.045 6.489 17.552 2 12.031 2zm5.825 14.234c-.246.692-1.434 1.324-1.99 1.404-.508.074-1.168.105-1.883-.122-.436-.138-.996-.323-1.71-.632-3.008-1.298-4.972-4.331-5.122-4.53-.15-.2-1.222-1.627-1.222-3.103 0-1.477.772-2.203 1.047-2.502.275-.3.599-.375.799-.375.2 0 .4.002.574.01.184.009.431-.07.674.516.25.6.849 2.075.924 2.225.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.776 1.28 1.666 2.072 1.145 1.02 2.11 1.337 2.41 1.487.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.747.824 2.047.974.3.15.5.225.575.35.075.125.075.725-.171 1.417z"/></svg>
+            </div>
+            <div>
+              <h4>WhatsApp සම්බන්ධතාවය</h4>
+              <a href="https://wa.me/94718774025" target="_blank" rel="noopener">071 877 4025 (Chat Now)</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-group">
+            <label for="name">ඔබේ නම</label>
+            <input type="text" id="name" placeholder="ඔබේ සම්පූර්ණ නම ඇතුළත් කරන්න" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">දුරකථන අංකය</label>
+              <input type="tel" id="phone" placeholder="07X XXX XXXX" required />
+            </div>
+            <div class="form-group">
+              <label for="serviceType">අවශ්‍ය සේවාව</label>
+              <select id="serviceType">
+                <option value="Smart Home">Smart Home</option>
+                <option value="Smart Garden">Smart Garden</option>
+                <option value="Smart Home & Smart Garden">Smart Home & Smart Garden</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">පණිවිඩය</label>
+            <textarea id="message" rows="4" placeholder="ඔබේ අවශ්‍යතාවය කෙටියෙන් සඳහන් කරන්න..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">WhatsApp හරහා පණිවිඩය යවන්න</button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (Phone Numbers + Hyperlinks Only, No Address) -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <img src="logo.png" alt="SmartLink Logo" class="logo-img" onerror="this.style.display='none'" />
+          <span class="logo-text">Smart<span>Link</span></span>
+        </a>
+        <p>නවීන Smart Home සහ Smart Garden ස්වයංක්‍රීයකරණ විසඳුම් සපයන ඔබේ විශ්වාසවන්ත තාක්ෂණික සහකරු.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>ඉක්මන් සබැඳි</h4>
+        <a href="#home">මුල් පිටුව</a>
+        <a href="#services">සේවාවන්</a>
+        <a href="#gallery">ගැලරිය</a>
+        <a href="#process">අපේ ක්‍රියාවලිය</a>
+        <a href="#contact">සම්බන්ධ වන්න</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>වැදගත් සබැඳි</h4>
+        <a href="#services">Smart Home Automation</a>
+        <a href="#services">Smart Garden Systems</a>
+        <a href="https://evozi.net" target="_blank" rel="noopener">Evozi Solutions (evozi.net)</a>
+        <a href="https://wa.me/94718774025" target="_blank" rel="noopener">WhatsApp Chat</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>දුරකථන අංක</h4>
+        <a href="tel:+94718774025" class="footer-phone">071 877 4025</a>
+        <a href="tel:+94753977421" class="footer-phone">075 397 7421</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© <span id="year"></span> SmartLink. සියලුම හිමිකම් ඇවිරිණි. | Powered by <a href="https://evozi.net" target="_blank" rel="noopener">evozi.net</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button (Linked to 071 877 4025) -->
+  <a href="https://wa.me/94718774025?text=Hello%20SmartLink!%20%E0%B6%B8%E0%B6%A7%20Smart%20Home%20%2F%20Smart%20Garden%20%E0%B7%83%E0%B7%9A%E0%B7%80%E0%B7%8F%E0%B7%80%E0%B6%B1%E0%B7%8A%20%E0%B6%9C%E0%B7%90%E0%B6%B1%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B6%9C%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1%E0%B7%9A." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.031 2C6.51 2 2.02 6.489 2.02 12.011c0 1.766.462 3.49 1.34 5.008L2 22l5.125-1.344a9.97 9.97 0 0 0 4.906 1.287h.004c5.52 0 10.01-4.489 10.01-10.011C22.045 6.489 17.552 2 12.031 2zm5.825 14.234c-.246.692-1.434 1.324-1.99 1.404-.508.074-1.168.105-1.883-.122-.436-.138-.996-.323-1.71-.632-3.008-1.298-4.972-4.331-5.122-4.53-.15-.2-1.222-1.627-1.222-3.103 0-1.477.772-2.203 1.047-2.502.275-.3.599-.375.799-.375.2 0 .4.002.574.01.184.009.431-.07.674.516.25.6.849 2.075.924 2.225.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.776 1.28 1.666 2.072 1.145 1.02 2.11 1.337 2.41 1.487.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.747.824 2.047.974.3.15.5.225.575.35.075.125.075.725-.171 1.417z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <img src="" alt="Preview" id="lightboxImg" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Sticky Header & Active Nav Link
+      const header = document.getElementById("header");
+      const navLinks = document.querySelectorAll(".nav-link");
+      const sections = document.querySelectorAll("section[id]");
+
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 50);
+
+        let current = "";
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 150;
+          if (window.scrollY >= top) {
+            current = sec.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === `#${current}`) {
+            link.classList.add("active");
+          }
+        });
+      });
+
+      // 2. Mobile Menu Toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const navMenu = document.getElementById("navMenu");
+
+      menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("open");
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => navMenu.classList.remove("open"));
+      });
+
+      // 3. Hero Slider
+      const slides = document.querySelectorAll(".slide");
+      const dotsContainer = document.getElementById("sliderDots");
+      const prevBtn = document.getElementById("prevSlide");
+      const nextBtn = document.getElementById("nextSlide");
+      let currentSlide = 0;
+      let slideInterval;
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("span");
+        dot.classList.add("dot");
+        if (idx === 0) dot.classList.add("active");
+        dot.addEventListener("click", () => goToSlide(idx));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = document.querySelectorAll(".dot");
+
+      function goToSlide(index) {
+        slides[currentSlide].classList.remove("active");
+        dots[currentSlide].classList.remove("active");
+        currentSlide = (index + slides.length) % slides.length;
+        slides[currentSlide].classList.add("active");
+        dots[currentSlide].classList.add("active");
+        resetAutoPlay();
+      }
+
+      function resetAutoPlay() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(() => goToSlide(currentSlide + 1), 5500);
+      }
+
+      prevBtn.addEventListener("click", () => goToSlide(currentSlide - 1));
+      nextBtn.addEventListener("click", () => goToSlide(currentSlide + 1));
+      resetAutoPlay();
+
+      // 4. Gallery Category Filter
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const galleryItems = document.querySelectorAll(".gallery-item");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.dataset.filter;
+
+          galleryItems.forEach((item) => {
+            if (filter === "all" || item.dataset.category === filter) {
+              item.classList.remove("hide");
+            } else {
+              item.classList.add("hide");
+            }
+          });
+        });
+      });
+
+      // 5. Gallery Lightbox
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const lightboxClose = document.getElementById("lightboxClose");
+
+      galleryItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          const img = item.querySelector("img");
+          const title = item.querySelector("h4").textContent;
+          lightboxImg.src = img.src;
+          lightboxCaption.textContent = title;
+          lightbox.classList.add("open");
+        });
+      });
+
+      lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.classList.remove("open");
+      });
+
+      // 6. Scroll Reveal Animation
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      reveals.forEach((el) => observer.observe(el));
+
+      // 7. Contact Form -> Direct WhatsApp Send (071 877 4025)
+      const contactForm = document.getElementById("contactForm");
+      const formStatus = document.getElementById("formStatus");
+
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const userName = document.getElementById("name").value.trim();
+        const userPhone = document.getElementById("phone").value.trim();
+        const serviceType = document.getElementById("serviceType").value;
+        const userMsg = document.getElementById("message").value.trim();
+
+        const waText = `Hello SmartLink!%0A%0A*නම:* ${encodeURIComponent(userName)}%0A*දුරකථන:* ${encodeURIComponent(userPhone)}%0A*සේවාව:* ${encodeURIComponent(serviceType)}%0A*පණිවිඩය:* ${encodeURIComponent(userMsg)}`;
+        window.open(`https://wa.me/94718774025?text=${waText}`, "_blank");
+
+        formStatus.textContent = `ස්තූතියි ${userName}! WhatsApp හරහා පණිවිඩය යැවීමට විවෘත විය.`;
+        contactForm.reset();
+      });
+
+      // 8. Dynamic Footer Year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
